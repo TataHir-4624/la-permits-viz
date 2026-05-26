@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <title>Development Activity Rankings by Neighborhood, 2010–2022</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <style>
   :root {
@@ -24,7 +21,8 @@
     margin: 0;
     background: #ffffff;
     color: var(--ink);
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -43,7 +41,8 @@
     box-shadow: none;
   }
   .eyebrow {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -58,8 +57,8 @@
     width: 18px; height: 1px; background: var(--ink-faint);
   }
   h1.title {
-    font-family: "IBM Plex Sans", sans-serif;
-    font-weight: 600;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 30px;
     line-height: 1.15;
     letter-spacing: -0.018em;
@@ -75,7 +74,8 @@
     max-width: 780px;
   }
   .meta {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 11px;
     color: var(--ink-faint);
     letter-spacing: 0.04em;
@@ -93,23 +93,27 @@
     height: auto;
     max-width: 1100px;
     overflow: visible;
-    font-family: "IBM Plex Sans", sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
   }
   /* axes */
   .axis-year text {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 11px;
     fill: var(--ink-soft);
     letter-spacing: 0.04em;
   }
   .axis-rank text {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 11px;
     fill: var(--ink-soft);
   }
   .axis-rank text.outside { fill: var(--ink-faint); font-size: 10px; }
   .axis-title {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -120,7 +124,8 @@
   .frame { stroke: var(--ink); stroke-width: 1; fill: none; }
   .offzone-fill { fill: var(--offzone); opacity: 0.55; }
   .offzone-label {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 9.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -169,7 +174,8 @@
   /* legend / footer */
   .footnote {
     margin-top: 18px;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 10.5px;
     color: var(--ink-faint);
     letter-spacing: 0.04em;
@@ -216,7 +222,8 @@
   }
   .tooltip .tt-row {
     display: flex; justify-content: space-between; gap: 14px;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 300;
     font-size: 11px;
     color: rgba(255,255,255,0.65);
   }
