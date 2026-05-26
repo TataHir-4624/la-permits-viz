@@ -245,7 +245,7 @@
 <script>
 (async function () {
   // ---------- load data ----------
-  const raw = await d3.csv("data/bump_chart_top10.csv", d => ({
+  const raw = await d3.csv("bump_chart_top10.csv", d => ({
     year: +d.YEAR,
     cpa: d.CPA,
     permits: +d.permit_count,
