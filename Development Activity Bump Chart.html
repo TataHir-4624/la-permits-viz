@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Development Activity Rankings by Neighborhood, 2010–2022</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  :root {
+    --bg: #ececea;
+    --panel: #f6f6f4;
+    --ink: #1c1c1a;
+    --ink-soft: #5a5a55;
+    --ink-faint: #9a9a92;
+    --rule: #d8d8d2;
+    --rule-soft: #e6e6e0;
+    --accent: #2a2a26;
+    --offzone: #e2e2db;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+  }
+  .card {
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 40px 44px 36px;
+    width: min(1180px, 100%);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 20px 60px -30px rgba(0,0,0,0.25);
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 18px; height: 1px; background: var(--ink-faint);
+  }
+  h1.title {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  p.subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    max-width: 780px;
+  }
+  .meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin: 0 0 22px;
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  svg.bump {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1100px;
+    overflow: visible;
+    font-family: "IBM Plex Sans", sans-serif;
+  }
+  /* axes */
+  .axis-year text {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    fill: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+  .axis-rank text {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    fill: var(--ink-soft);
+  }
+  .axis-rank text.outside { fill: var(--ink-faint); font-size: 10px; }
+  .axis-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+  }
+  .gridline { stroke: var(--rule-soft); stroke-width: 1; }
+  .gridline.major { stroke: var(--rule); }
+  .frame { stroke: var(--ink); stroke-width: 1; fill: none; }
+  .offzone-fill { fill: var(--offzone); opacity: 0.55; }
+  .offzone-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+  }
+
+  /* series */
+  .series-line {
+    fill: none;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity 180ms ease, stroke-width 180ms ease;
+  }
+  .series-dot {
+    stroke: var(--panel);
+    stroke-width: 1.5;
+    transition: opacity 180ms ease, r 180ms ease;
+  }
+  .series-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: var(--ink);
+    transition: opacity 180ms ease, font-weight 180ms ease;
+  }
+  .series-label.right { text-anchor: start; }
+  .series-label.left { text-anchor: end; }
+  .series-label .swatch {
+    /* not used: tspan trick handled inline */
+  }
+  /* hover state via .dim on group */
+  .chart-body.has-hover .series:not(.is-hover) .series-line { opacity: 0.18; }
+  .chart-body.has-hover .series:not(.is-hover) .series-dot  { opacity: 0.18; }
+  .chart-body.has-hover .series:not(.is-hover) .series-label { opacity: 0.22; }
+  .chart-body.has-hover .series.is-hover .series-line { stroke-width: 3.25; }
+  .chart-body.has-hover .series.is-hover .series-dot { stroke-width: 2; }
+  .chart-body.has-hover .series.is-hover .series-label { font-weight: 700; }
+
+  .hitline {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 18;
+    cursor: pointer;
+  }
+
+  /* legend / footer */
+  .footnote {
+    margin-top: 18px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .footnote .left, .footnote .right { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footnote b { color: var(--ink-soft); font-weight: 500; }
+
+  /* tooltip */
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #1c1c1a;
+    color: #f6f6f4;
+    padding: 10px 12px 11px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 8px 24px -8px rgba(0,0,0,0.4);
+    transform: translate(-50%, calc(-100% - 14px));
+    opacity: 0;
+    transition: opacity 120ms ease;
+    min-width: 200px;
+    z-index: 10;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .tt-cpa {
+    font-weight: 600;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding-bottom: 6px;
+  }
+  .tooltip .tt-swatch {
+    width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+  }
+  .tooltip .tt-row {
+    display: flex; justify-content: space-between; gap: 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+  }
+  .tooltip .tt-row span:last-child { color: #f6f6f4; }
+  .tooltip .tt-rank-badge {
+    display: inline-block; padding: 1px 6px; border-radius: 2px;
+    background: rgba(255,255,255,0.12); color: #fff; font-weight: 500;
+  }
+  .tooltip .tt-rank-outside { background: rgba(255,140,90,0.25); color: #ffd2b6; }
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: -5px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px; background: #1c1c1a;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="chart-wrap">
+      <svg class="bump" id="chart" viewBox="0 0 1080 620" preserveAspectRatio="xMidYMid meet" aria-label="Bump chart of LA Community Planning Areas by permit count ranking, 2010 to 2022"></svg>
+      <div class="tooltip" id="tooltip" role="tooltip"></div>
+    </div>
+  </main>
+
+<script>
+(async function () {
+  // ---------- load data ----------
+  const raw = await d3.csv("data/bump_chart_top10.csv", d => ({
+    year: +d.YEAR,
+    cpa: d.CPA,
+    permits: +d.permit_count,
+    rank: +d.rank
+  }));
+
+  // group by CPA
+  const byCpa = d3.group(raw, d => d.cpa);
+  const cpas = Array.from(byCpa.keys());
+
+  // For rank order in legend, sort by average rank ascending (best on top)
+  const avgRank = new Map(cpas.map(c => [c, d3.mean(byCpa.get(c), d => d.rank)]));
+  cpas.sort((a, b) => avgRank.get(a) - avgRank.get(b));
+
+  // ---------- dimensions ----------
+  const W = 1080, H = 620;
+  const margin = { top: 36, right: 280, bottom: 64, left: 96 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const years = d3.range(2010, 2023);
+  const maxRank = d3.max(raw, d => d.rank);
+  const yMax = Math.max(10, Math.min(maxRank, 18)); // include actual range
+
+  const x = d3.scalePoint()
+    .domain(years)
+    .range([0, innerW])
+    .padding(0.02);
+
+  const y = d3.scaleLinear()
+    .domain([0.5, yMax + 0.5])
+    .range([0, innerH]);
+
+  // ---------- color palette ----------
+  // Curated professional palette, 10 distinct hues
+  const palette = [
+    "#2F6FB5", // deep blue
+    "#D9743B", // burnt orange
+    "#3E8C5A", // forest green
+    "#B8423B", // brick red
+    "#6F4FA4", // plum
+    "#8A6A3B", // umber
+    "#C24B82", // magenta
+    "#3C8E92", // teal
+    "#7B8B3F", // olive
+    "#4A4A4A"  // graphite
+  ];
+  const color = d3.scaleOrdinal().domain(cpas).range(palette);
+
+  // ---------- svg root ----------
+  const svg = d3.select("#chart");
+  svg.selectAll("*").remove();
+
+  const g = svg.append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  // ---------- background: outside-top-10 zone ----------
+  if (yMax > 10) {
+    g.append("rect")
+      .attr("class", "offzone-fill")
+      .attr("x", 0)
+      .attr("y", y(10.5))
+      .attr("width", innerW)
+      .attr("height", y(yMax + 0.5) - y(10.5));
+
+    g.append("text")
+      .attr("class", "offzone-label")
+      .attr("x", innerW - 6)
+      .attr("y", y(10.5) + 14)
+      .attr("text-anchor", "end")
+      .text("Outside top 10");
+  }
+
+  // ---------- gridlines ----------
+  const grid = g.append("g").attr("class", "grid");
+
+  // horizontal grid: ranks 1..yMax
+  for (let r = 1; r <= yMax; r++) {
+    grid.append("line")
+      .attr("class", "gridline" + (r <= 10 ? " major" : ""))
+      .attr("x1", 0).attr("x2", innerW)
+      .attr("y1", y(r)).attr("y2", y(r));
+  }
+
+  // vertical grid: years
+  years.forEach(yr => {
+    grid.append("line")
+      .attr("class", "gridline")
+      .attr("x1", x(yr)).attr("x2", x(yr))
+      .attr("y1", 0).attr("y2", innerH);
+  });
+
+  // outer frame top + bottom rules (subtle)
+  g.append("line").attr("class", "frame")
+    .attr("x1", 0).attr("x2", innerW).attr("y1", 0).attr("y2", 0)
+    .attr("stroke-width", 1).attr("stroke", "#1c1c1a");
+  g.append("line").attr("class", "frame")
+    .attr("x1", 0).attr("x2", innerW).attr("y1", innerH).attr("y2", innerH)
+    .attr("stroke-width", 1).attr("stroke", "#1c1c1a");
+
+  // ---------- axes ----------
+  // Y axis (rank labels)
+  const yAxis = g.append("g").attr("class", "axis-rank");
+  for (let r = 1; r <= yMax; r++) {
+    yAxis.append("text")
+      .attr("x", -14)
+      .attr("y", y(r))
+      .attr("dy", "0.32em")
+      .attr("text-anchor", "end")
+      .attr("class", r > 10 ? "outside" : "")
+      .text(r === 1 ? "1  ◆" : String(r));
+  }
+  // remove the diamond hack, use plain "1"
+  yAxis.selectAll("text").filter(function(){ return this.textContent.startsWith("1 "); }).text("1");
+
+  g.append("text")
+    .attr("class", "axis-title")
+    .attr("transform", `translate(${-72}, ${innerH/2}) rotate(-90)`)
+    .attr("text-anchor", "middle")
+    .text("Rank ← higher");
+
+  // X axis (years)
+  const xAxis = g.append("g")
+    .attr("class", "axis-year")
+    .attr("transform", `translate(0, ${innerH + 14})`);
+  years.forEach(yr => {
+    xAxis.append("text")
+      .attr("x", x(yr))
+      .attr("y", 12)
+      .attr("text-anchor", "middle")
+      .text(yr);
+  });
+  g.append("text")
+    .attr("class", "axis-title")
+    .attr("transform", `translate(${innerW/2}, ${innerH + 50})`)
+    .attr("text-anchor", "middle")
+    .text("Year");
+
+  // ---------- line generator ----------
+  const line = d3.line()
+    .x(d => x(d.year))
+    .y(d => y(d.rank))
+    .curve(d3.curveMonotoneX);
+
+  // ---------- series ----------
+  const chartBody = g.append("g").attr("class", "chart-body");
+
+  const series = chartBody.selectAll("g.series")
+    .data(cpas)
+    .join("g")
+    .attr("class", "series")
+    .attr("data-cpa", d => d);
+
+  // visible line
+  series.append("path")
+    .attr("class", "series-line")
+    .attr("stroke", d => color(d))
+    .attr("d", d => {
+      const pts = byCpa.get(d).slice().sort((a,b)=>a.year-b.year);
+      return line(pts);
+    });
+
+  // wide hit area for hover
+  series.append("path")
+    .attr("class", "hitline")
+    .attr("d", d => {
+      const pts = byCpa.get(d).slice().sort((a,b)=>a.year-b.year);
+      return line(pts);
+    });
+
+  // dots
+  series.each(function(cpaName) {
+    const pts = byCpa.get(cpaName).slice().sort((a,b)=>a.year-b.year);
+    d3.select(this).selectAll("circle.series-dot")
+      .data(pts)
+      .join("circle")
+        .attr("class", "series-dot")
+        .attr("cx", d => x(d.year))
+        .attr("cy", d => y(d.rank))
+        .attr("r", 4)
+        .attr("fill", color(cpaName));
+  });
+
+  // end-of-line labels (left + right)
+  function prettyCpa(name) {
+    // shorten long dash-separated names for legibility
+    const parts = name.split(" - ");
+    if (parts.length > 2) return parts[0] + " · " + parts[parts.length-1];
+    return name;
+  }
+
+  series.each(function(cpaName) {
+    const pts = byCpa.get(cpaName).slice().sort((a,b)=>a.year-b.year);
+    const first = pts[0], last = pts[pts.length-1];
+    const grp = d3.select(this);
+
+    grp.append("circle")
+      .attr("cx", x(last.year) + 10)
+      .attr("cy", y(last.rank))
+      .attr("r", 3)
+      .attr("fill", color(cpaName));
+
+    grp.append("text")
+      .attr("class", "series-label right")
+      .attr("x", x(last.year) + 16)
+      .attr("y", y(last.rank))
+      .attr("dy", "0.32em")
+      .attr("fill", color(cpaName))
+      .text(prettyCpa(cpaName));
+  });
+
+  // Resolve label collisions on the right side by stacking equal-rank labels
+  // (with curveMonotoneX two CPAs can land on same rank at last year)
+  const rightLabels = [];
+  series.selectAll("text.series-label.right").each(function(d) {
+    rightLabels.push({ node: this, y: +this.getAttribute("y"), cpa: d });
+  });
+  rightLabels.sort((a,b) => a.y - b.y);
+  const minGap = 14;
+  for (let i = 1; i < rightLabels.length; i++) {
+    if (rightLabels[i].y - rightLabels[i-1].y < minGap) {
+      rightLabels[i].y = rightLabels[i-1].y + minGap;
+      rightLabels[i].node.setAttribute("y", rightLabels[i].y);
+    }
+  }
+
+  // ---------- tooltip + hover ----------
+  const tooltip = d3.select("#tooltip");
+  const chartBodyEl = chartBody.node();
+
+  function findNearestPoint(cpaName, mxSvg) {
+    // mxSvg is x-coordinate inside chartBody group
+    const pts = byCpa.get(cpaName);
+    let best = null, bestDist = Infinity;
+    for (const p of pts) {
+      const dx = Math.abs(x(p.year) - mxSvg);
+      if (dx < bestDist) { bestDist = dx; best = p; }
+    }
+    return best;
+  }
+
+  function showTooltipFor(cpaName, point, evt) {
+    const wrap = document.querySelector(".chart-wrap").getBoundingClientRect();
+    const px = evt.clientX - wrap.left;
+    const py = evt.clientY - wrap.top;
+    const swatch = color(cpaName);
+    const outside = point.rank > 10;
+    tooltip.html(`
+      <div class="tt-cpa"><span class="tt-swatch" style="background:${swatch}"></span><span>${cpaName}</span></div>
+      <div class="tt-row"><span>Year</span><span>${point.year}</span></div>
+      <div class="tt-row"><span>Permits</span><span>${d3.format(",")(point.permits)}</span></div>
+      <div class="tt-row"><span>Rank</span><span><span class="tt-rank-badge ${outside ? "tt-rank-outside" : ""}">#${point.rank}${outside ? " (out)" : ""}</span></span></div>
+    `);
+    tooltip.style("left", px + "px").style("top", py + "px").classed("show", true);
+  }
+
+  function hideTooltip() {
+    tooltip.classed("show", false);
+  }
+
+  function setHover(cpaName) {
+    const body = d3.select(".chart-body");
+    if (!cpaName) { body.classed("has-hover", false); body.selectAll(".series").classed("is-hover", false); return; }
+    body.classed("has-hover", true);
+    body.selectAll(".series").classed("is-hover", function() {
+      return this.getAttribute("data-cpa") === cpaName;
+    });
+    // bring hovered series to front
+    body.selectAll(".series").filter(function(){ return this.getAttribute("data-cpa") === cpaName; }).raise();
+  }
+
+  series.on("mousemove", function (evt, cpaName) {
+      setHover(cpaName);
+      // convert mouse to chartBody-local x
+      const [mx] = d3.pointer(evt, chartBodyEl);
+      const p = findNearestPoint(cpaName, mx);
+      if (p) showTooltipFor(cpaName, p, evt);
+    })
+    .on("mouseleave", function () {
+      setHover(null);
+      hideTooltip();
+    });
+
+  // also hover dots specifically (snaps tooltip to exact point)
+  series.selectAll("circle.series-dot")
+    .on("mousemove", function (evt, d) {
+      const cpaName = this.parentNode.getAttribute("data-cpa");
+      setHover(cpaName);
+      showTooltipFor(cpaName, d, evt);
+      evt.stopPropagation();
+    })
+    .on("mouseleave", function () {
+      setHover(null);
+      hideTooltip();
+    });
+
+})();
+</script>
+</body>
+</html>
