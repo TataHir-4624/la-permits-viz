@@ -1,0 +1,131 @@
+YEAR,CPA,permit_count,rank
+2010,Brentwood - Pacific Palisades,540,1.0
+2010,Canoga Park - Winnetka - Woodland Hills - West Hills,294,12.0
+2010,Chatsworth - Porter Ranch,448,2.0
+2010,Encino - Tarzana,363,6.0
+2010,Hollywood,448,2.0
+2010,Northeast Los Angeles,368,5.0
+2010,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,340,7.0
+2010,South Los Angeles,315,9.0
+2010,Southeast Los Angeles,399,4.0
+2010,Wilshire,324,8.0
+2011,Brentwood - Pacific Palisades,495,1.0
+2011,Canoga Park - Winnetka - Woodland Hills - West Hills,332,5.0
+2011,Chatsworth - Porter Ranch,287,10.0
+2011,Encino - Tarzana,266,12.0
+2011,Hollywood,485,2.0
+2011,Northeast Los Angeles,352,3.0
+2011,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,331,6.0
+2011,South Los Angeles,294,9.0
+2011,Southeast Los Angeles,338,4.0
+2011,Wilshire,331,6.0
+2012,Brentwood - Pacific Palisades,521,2.0
+2012,Canoga Park - Winnetka - Woodland Hills - West Hills,317,9.0
+2012,Chatsworth - Porter Ranch,338,7.0
+2012,Encino - Tarzana,309,10.0
+2012,Hollywood,522,1.0
+2012,Northeast Los Angeles,333,8.0
+2012,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,400,3.0
+2012,South Los Angeles,373,6.0
+2012,Southeast Los Angeles,376,5.0
+2012,Wilshire,377,4.0
+2013,Brentwood - Pacific Palisades,589,2.0
+2013,Canoga Park - Winnetka - Woodland Hills - West Hills,353,9.0
+2013,Chatsworth - Porter Ranch,374,8.0
+2013,Encino - Tarzana,378,7.0
+2013,Hollywood,641,1.0
+2013,Northeast Los Angeles,325,11.0
+2013,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,419,5.0
+2013,South Los Angeles,379,6.0
+2013,Southeast Los Angeles,427,4.0
+2013,Wilshire,495,3.0
+2014,Brentwood - Pacific Palisades,602,2.0
+2014,Canoga Park - Winnetka - Woodland Hills - West Hills,416,9.0
+2014,Chatsworth - Porter Ranch,288,18.0
+2014,Encino - Tarzana,423,8.0
+2014,Hollywood,791,1.0
+2014,Northeast Los Angeles,512,5.0
+2014,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,527,4.0
+2014,South Los Angeles,306,15.0
+2014,Southeast Los Angeles,424,7.0
+2014,Wilshire,539,3.0
+2015,Brentwood - Pacific Palisades,670,2.0
+2015,Canoga Park - Winnetka - Woodland Hills - West Hills,446,7.0
+2015,Chatsworth - Porter Ranch,438,9.0
+2015,Encino - Tarzana,504,6.0
+2015,Hollywood,763,1.0
+2015,Northeast Los Angeles,531,5.0
+2015,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,568,4.0
+2015,South Los Angeles,332,17.0
+2015,Southeast Los Angeles,423,10.0
+2015,Wilshire,591,3.0
+2016,Brentwood - Pacific Palisades,674,2.0
+2016,Canoga Park - Winnetka - Woodland Hills - West Hills,441,9.0
+2016,Chatsworth - Porter Ranch,449,8.0
+2016,Encino - Tarzana,496,6.0
+2016,Hollywood,751,1.0
+2016,Northeast Los Angeles,532,4.0
+2016,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,514,5.0
+2016,South Los Angeles,353,16.0
+2016,Southeast Los Angeles,404,13.0
+2016,Wilshire,579,3.0
+2017,Brentwood - Pacific Palisades,687,3.0
+2017,Canoga Park - Winnetka - Woodland Hills - West Hills,470,8.0
+2017,Chatsworth - Porter Ranch,650,5.0
+2017,Encino - Tarzana,523,7.0
+2017,Hollywood,892,1.0
+2017,Northeast Los Angeles,798,2.0
+2017,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,539,6.0
+2017,South Los Angeles,421,16.0
+2017,Southeast Los Angeles,424,15.0
+2017,Wilshire,677,4.0
+2018,Brentwood - Pacific Palisades,678,3.0
+2018,Canoga Park - Winnetka - Woodland Hills - West Hills,690,2.0
+2018,Chatsworth - Porter Ranch,601,6.0
+2018,Encino - Tarzana,553,11.0
+2018,Hollywood,793,1.0
+2018,Northeast Los Angeles,657,4.0
+2018,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,451,14.0
+2018,South Los Angeles,545,12.0
+2018,Southeast Los Angeles,571,8.0
+2018,Wilshire,598,7.0
+2019,Brentwood - Pacific Palisades,540,10.0
+2019,Canoga Park - Winnetka - Woodland Hills - West Hills,579,8.0
+2019,Chatsworth - Porter Ranch,689,3.0
+2019,Encino - Tarzana,545,9.0
+2019,Hollywood,743,1.0
+2019,Northeast Los Angeles,730,2.0
+2019,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,478,13.0
+2019,South Los Angeles,627,4.0
+2019,Southeast Los Angeles,520,11.0
+2019,Wilshire,607,6.0
+2020,Brentwood - Pacific Palisades,360,9.0
+2020,Canoga Park - Winnetka - Woodland Hills - West Hills,393,6.0
+2020,Chatsworth - Porter Ranch,760,1.0
+2020,Encino - Tarzana,299,11.0
+2020,Hollywood,407,4.0
+2020,Northeast Los Angeles,474,2.0
+2020,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,296,12.0
+2020,South Los Angeles,425,3.0
+2020,Southeast Los Angeles,284,13.0
+2020,Wilshire,404,5.0
+2021,Brentwood - Pacific Palisades,440,8.0
+2021,Canoga Park - Winnetka - Woodland Hills - West Hills,511,4.0
+2021,Chatsworth - Porter Ranch,988,1.0
+2021,Encino - Tarzana,401,11.0
+2021,Hollywood,543,2.0
+2021,Northeast Los Angeles,536,3.0
+2021,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,323,14.0
+2021,South Los Angeles,445,7.0
+2021,Southeast Los Angeles,311,15.0
+2021,Wilshire,469,6.0
+2022,Brentwood - Pacific Palisades,248,10.0
+2022,Canoga Park - Winnetka - Woodland Hills - West Hills,326,5.0
+2022,Chatsworth - Porter Ranch,574,1.0
+2022,Encino - Tarzana,240,11.0
+2022,Hollywood,307,6.0
+2022,Northeast Los Angeles,351,3.0
+2022,Sherman Oaks - Studio City - Toluca Lake - Cahuenga Pass,218,14.0
+2022,South Los Angeles,365,2.0
+2022,Southeast Los Angeles,225,13.0
+2022,Wilshire,306,7.0
